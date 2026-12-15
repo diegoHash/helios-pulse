@@ -32,7 +32,7 @@ jobs:
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
-          IMAGE: ghcr.io/diegohash/helios-pulse
+          IMAGE: ghcr.io/diegohash/caribbean-one-helios-pulse
           RELEASE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
