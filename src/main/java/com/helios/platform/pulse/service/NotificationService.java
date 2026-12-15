@@ -1,6 +1,5 @@
 package com.helios.platform.pulse.service;
 
-import com.helios.platform.pulse.error.LogFile;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -49,8 +48,7 @@ public class NotificationService extends TelegramLongPollingBot {
         try {
             execute(message);
         } catch (TelegramApiException e) {
-            LogFile.writeLogError(e, false);
-            Logger.getLogger(getClass().getName()).log(Level.SEVERE, e, () -> "");
+            Logger.getLogger(getClass().getName()).log(Level.SEVERE, "Telegram notification failed", e);
         }
     }
 }
